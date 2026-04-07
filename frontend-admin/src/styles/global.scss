@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: $admin-bg;
+  color: $admin-text;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Element UI overrides — admin theme
+.el-button--primary {
+  background: $admin-primary !important;
+  border-color: $admin-primary !important;
+  border-radius: $admin-radius-sm !important;
+  font-weight: 600 !important;
+  transition: all .2s $admin-ease !important;
+  &:hover {
+    background: $admin-primary-light !important;
+    border-color: $admin-primary-light !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 153, 0, 0.35);
+  }
+}
+.el-button--success { background: $admin-accent !important; border-color: $admin-accent !important; border-radius: $admin-radius-sm !important; }
+.el-button--warning { background: $admin-accent-warm !important; border-color: $admin-accent-warm !important; border-radius: $admin-radius-sm !important; }
+.el-button--danger { background: $admin-danger !important; border-color: $admin-danger !important; border-radius: $admin-radius-sm !important; }
+.el-button--default { border-radius: $admin-radius-sm !important; border-color: $admin-border !important; &:hover { border-color: $admin-primary !important; color: $admin-primary !important; } }
+.el-button--mini { border-radius: $admin-radius-sm !important; font-weight: 500 !important; }
+
+.el-input__inner {
+  border-radius: $admin-radius-sm !important;
+  border-color: $admin-border !important;
+  transition: all .2s $admin-ease !important;
+  &:focus { border-color: $admin-primary !important; box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.1) !important; }
+}
+
+// Table — full width
+.el-table {
+  border-radius: $admin-radius !important;
+  overflow: hidden;
+  width: 100% !important;
+}
+.el-table th { background: #F8FAFC !important; font-weight: 600 !important; color: $admin-text-secondary !important; font-size: 13px !important; }
+.el-table td { color: $admin-text !important; }
+.el-table--border { border-color: $admin-border !important; }
+.el-table--border td, .el-table--border th { border-color: $admin-border-light !important; }
+
+.el-tabs__item { font-weight: 500 !important; }
+.el-tabs__item.is-active { color: $admin-primary !important; font-weight: 600 !important; }
+.el-tabs__active-bar { background: $admin-primary !important; height: 3px !important; border-radius: 2px !important; }
+
+.el-tag { border-radius: 4px !important; font-size: 12px !important; }
+
+.el-dialog { border-radius: $admin-radius-lg !important; overflow: hidden; }
+.el-dialog__header { padding: 20px 24px 12px !important; border-bottom: 1px solid $admin-border-light; }
+.el-dialog__body { padding: 20px 24px !important; }
+.el-dialog__footer { padding: 12px 24px 20px !important; }
+
+// Pagination — centered, consistent sizing
+.el-pagination {
+  display: flex !important;
+  justify-content: center !important;
+  margin-top: 16px !important;
+  padding: 8px 0 !important;
+}
+.el-pagination .btn-prev,
+.el-pagination .btn-next,
+.el-pager li {
+  border-radius: $admin-radius-sm !important;
+  min-width: 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+.el-pager li.active { background: $admin-primary !important; color: #fff !important; }
+
+.el-form-item__label { font-weight: 500 !important; color: $admin-text-secondary !important; }
+
+// Scrollbar
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; &:hover { background: #94A3B8; } }
+
+// Animations
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'DM Sans', sans-serif;
+  background: $bg-color;
+  color: $text-primary;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { text-decoration: none; color: inherit; transition: color .2s $ease-out; }
+
+.container { max-width: 1190px; margin: 0 auto; padding: 0 12px; width: 100%; }
+
+.card {
+  background: $card-bg;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: 20px;
+  margin-bottom: 12px;
+  border: 1px solid $border-light;
+  h2 { font-size: 18px; font-weight: 700; color: $text-primary; }
+}
+
+.points-text { color: $primary-color; font-weight: 700; letter-spacing: -0.02em; }
+
+// Element UI overrides — 淘宝风格
+.el-button--primary {
+  background: $primary-color !important;
+  border: none !important;
+  box-shadow: none;
+  transition: all .2s ease !important;
+  &:hover {
+    background: $primary-dark !important;
+    box-shadow: 0 2px 8px rgba(255, 80, 0, 0.3) !important;
+  }
+  &:active { transform: translateY(0); }
+}
+
+.el-button--warning {
+  background: linear-gradient(135deg, $secondary-color, #FFB347) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(255, 153, 0, 0.25);
+}
+
+.el-button--danger {
+  background: linear-gradient(135deg, #FF4757, #FF6B81) !important;
+  border: none !important;
+}
+
+.el-tabs__item.is-active { color: $primary-color !important; font-weight: 600; }
+.el-tabs__active-bar { background-color: $primary-color !important; height: 3px !important; border-radius: 2px; }
+
+.el-tag--warning { background: #FFF5E6 !important; border-color: #FFD699 !important; color: #CC7A00 !important; }
+.el-tag--success { background: #E6FFF5 !important; border-color: #80DFBA !important; color: #00875A !important; }
+
+.el-progress-bar__inner { border-radius: 6px !important; }
+.el-progress-bar__outer { border-radius: 6px !important; }
+
+.el-table { border-radius: $radius-sm; overflow: hidden; }
+.el-table th { background: #FAFAFA !important; font-weight: 600 !important; color: $text-secondary !important; }
+
+.el-dialog { border-radius: $radius-lg !important; overflow: hidden; }
+.el-dialog__header { padding: 20px 24px 12px !important; }
+.el-dialog__body { padding: 12px 24px 24px !important; }
+
+.el-input__inner {
+  border-radius: $radius-sm !important;
+  border-color: $border-color !important;
+  transition: all .2s $ease-out !important;
+  &:focus { border-color: $primary-color !important; box-shadow: 0 0 0 3px rgba(255, 80, 0, 0.1) !important; }
+}
+
+.el-pagination .btn-prev, .el-pagination .btn-next, .el-pager li {
+  border-radius: $radius-sm !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+}
+.el-pager li.active { background: $primary-color !important; }
+.el-pagination { text-align: center; display: flex; justify-content: center; margin-top: 16px; }
+
+// Scrollbar
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D1D1D6; border-radius: 3px; &:hover { background: #A1A1AA; } }
+
+// Utility animations
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

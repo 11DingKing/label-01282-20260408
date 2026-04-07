@@ -1,0 +1,37 @@
+// Core palette — warm commerce tones (淘宝风格)
+$primary-color: #FF9900;
+$primary-light: #FFB347;
+$primary-dark: #E68A00;
+$secondary-color: #FF5000;
+$accent-gold: #FFD700;
+$accent-green: #00C48C;
+$accent-blue: #3B82F6;
+
+// Surfaces
+$bg-color: #F5F5F5;
+$bg-warm: #FFF8F5;
+$card-bg: #FFFFFF;
+
+// Text
+$text-primary: #222222;
+$text-secondary: #666666;
+$text-light: #999999;
+$text-white: #FFFFFF;
+
+// Borders & shadows
+$border-color: #E8E8E8;
+$border-light: #F0F0F0;
+$shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.08);
+$shadow-glow: 0 2px 12px rgba(255, 80, 0, 0.12);
+
+// Radii — 淘宝风格偏小圆角
+$radius: 8px;
+$radius-sm: 4px;
+$radius-lg: 12px;
+$radius-xl: 20px;
+
+// Transitions
+$ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);

@@ -1,0 +1,39 @@
+// Admin palette — professional dark + accent
+$admin-primary: #ff9900;
+$admin-primary-light: #ffad33;
+$admin-primary-dark: #e68a00;
+$admin-accent: #10B981;
+$admin-accent-warm: #F59E0B;
+$admin-danger: #EF4444;
+$admin-info: #3B82F6;
+
+// Surfaces
+$admin-sidebar: #0F172A;
+$admin-sidebar-hover: #1E293B;
+$admin-sidebar-active: rgba(255, 153, 0, 0.15);
+$admin-bg: #F1F5F9;
+$admin-card: #FFFFFF;
+$admin-header: #FFFFFF;
+
+// Text
+$admin-text: #1E293B;
+$admin-text-secondary: #64748B;
+$admin-text-muted: #94A3B8;
+$admin-text-sidebar: #94A3B8;
+$admin-text-sidebar-active: #E2E8F0;
+
+// Borders & shadows
+$admin-border: #E2E8F0;
+$admin-border-light: #F1F5F9;
+$admin-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+$admin-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+$admin-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+$admin-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+// Radii
+$admin-radius: 10px;
+$admin-radius-sm: 6px;
+$admin-radius-lg: 14px;
+
+// Transitions
+$admin-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);

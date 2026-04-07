@@ -1,0 +1,69 @@
+services:
+  mysql:
+    image: mysql:8.0
+    platform: linux/amd64
+    environment:
+      MYSQL_ROOT_PASSWORD: '123456'
+      MYSQL_DATABASE: point_mall
+      LANG: C.UTF-8
+    ports:
+      - "13306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./backend/src/main/resources/data.sql:/docker-entrypoint-initdb.d/02-data.sql
+      - ./backend/src/main/resources/data-products.sql:/docker-entrypoint-initdb.d/03-products.sql
+      - ./backend/src/main/resources/data-extra.sql:/docker-entrypoint-initdb.d/04-extra.sql
+      - ./backend/src/main/resources/data-records.sql:/docker-entrypoint-initdb.d/05-records.sql
+      - ./backend/src/main/resources/data-orders.sql:/docker-entrypoint-initdb.d/06-orders.sql
+      - ./backend/src/main/resources/data-comments.sql:/docker-entrypoint-initdb.d/07-comments.sql
+      - ./backend/src/main/resources/data-shares.sql:/docker-entrypoint-initdb.d/08-shares.sql
+      - ./backend/src/main/resources/data-logistics.sql:/docker-entrypoint-initdb.d/09-logistics.sql
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --init-connect=SET NAMES utf8mb4
+    healthcheck:
+      test: ["CMD", "mysql", "-uroot", "-p123456", "-e", "SELECT 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: '123456'
+      JWT_SECRET: pMall_S3cReT_2024_xK9mZqW7vB3nR8jL5tY1cF6hA0dP4eU2gI
+      SQL_LOG_IMPL: org.apache.ibatis.logging.stdout.StdOutImpl
+      SQL_INIT_MODE: never
+      JAVA_OPTS: -Dfile.encoding=UTF-8
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+
+  frontend-user:
+    build: ./frontend-user
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+
+  frontend-admin:
+    build: ./frontend-admin
+    ports:
+      - "8082:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
+  uploads:
